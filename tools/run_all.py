@@ -10,6 +10,7 @@
 """
 from __future__ import annotations
 
+import hashlib
 import subprocess
 import sys
 from pathlib import Path
@@ -72,6 +73,25 @@ def main() -> int:
     ok = "OK" in tests and "FAILED" not in tests
     n_tests = tests.count("... ok")
     summary.append(f"AC1-AC4｜单元测试｜全部通过｜{n_tests} 个用例 {'OK' if ok else 'FAILED'}｜docs/checks/tests.log")
+    # 可重放性：再跑一次 build，比对全部交付物字节是否一致
+    def digests() -> dict[str, str]:
+        return {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+                for p in sorted((ROOT / "docs" / "research").glob("*")) if p.is_file()}
+
+    before = digests()
+    again = subprocess.run([sys.executable, "tools/build.py"], cwd=ROOT, capture_output=True,
+                           text=True, encoding="utf-8", errors="replace")
+    after = digests()
+    same = before == after and again.returncode == 0
+    (CHECKS / "determinism.log").write_text(
+        "# 重建一致性日志\n# 字段：AC编号｜状态项｜期望值｜实测值｜证据文件\n"
+        + "\n".join(f"AC1｜重建后字节一致｜{k} 不变｜{('一致' if before.get(k) == after.get(k) else '变化')}"
+                    f"｜docs/checks/determinism.log" for k in sorted(before))
+        + f"\n# RESULT DETERMINISM = {'PASS' if same else 'FAIL'}\n", encoding="utf-8")
+    summary.append(f"AC1｜重复构建字节一致｜5 个交付物全部不变｜{'PASS' if same else 'FAIL'}｜docs/checks/determinism.log")
+    if not same:
+        rc = 1
+
     files = sorted(p for p in (ROOT / "docs" / "research").glob("*") if p.is_file())
     summary.append(f"DELIVERABLES｜交付物文件数｜≥5｜{len(files)}｜docs/research/")
     for p in files:

@@ -11,8 +11,9 @@ AC4｜校验结论｜PASS｜PASS｜docs/checks/ac4-materials.log
 AC1-AC4｜反向对照｜7 个用例全部变红｜PASS｜docs/checks/reverse.log
 AC1-AC4｜产物核对｜文件名/条目数与数据一致｜PASS｜docs/checks/artifacts.log
 AC1-AC4｜单元测试｜全部通过｜22 个用例 OK｜docs/checks/tests.log
+AC1｜重复构建字节一致｜5 个交付物全部不变｜PASS｜docs/checks/determinism.log
 DELIVERABLES｜交付物文件数｜≥5｜5｜docs/research/
-DELIVERABLES｜frontdesk-interview.docx｜非空｜46138 字节｜docs/research/frontdesk-interview.docx
+DELIVERABLES｜frontdesk-interview.docx｜非空｜46269 字节｜docs/research/frontdesk-interview.docx
 DELIVERABLES｜frontdesk-interview.md｜非空｜31700 字节｜docs/research/frontdesk-interview.md
 DELIVERABLES｜frontdesk-mapping.csv｜非空｜8155 字节｜docs/research/frontdesk-mapping.csv
 DELIVERABLES｜frontdesk-materials.md｜非空｜5376 字节｜docs/research/frontdesk-materials.md

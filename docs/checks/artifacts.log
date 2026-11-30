@@ -2,7 +2,7 @@
 # 产物核对日志
 # 字段：AC编号｜状态项｜期望值｜实测值｜证据文件
 AC1｜产物存在且非空｜docs/research/frontdesk-interview.md｜存在 31700 字节｜docs/research/frontdesk-interview.md
-AC1｜产物存在且非空｜docs/research/frontdesk-interview.docx｜存在 46138 字节｜docs/research/frontdesk-interview.docx
+AC1｜产物存在且非空｜docs/research/frontdesk-interview.docx｜存在 46269 字节｜docs/research/frontdesk-interview.docx
 AC4｜产物存在且非空｜docs/research/frontdesk-materials.md｜存在 5376 字节｜docs/research/frontdesk-materials.md
 AC1｜产物存在且非空｜docs/research/frontdesk-mapping.csv｜存在 8155 字节｜docs/research/frontdesk-mapping.csv
 AC1｜产物存在且非空｜docs/research/frontdesk-record-sheet.md｜存在 3480 字节｜docs/research/frontdesk-record-sheet.md

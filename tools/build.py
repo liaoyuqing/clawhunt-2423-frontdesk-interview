@@ -8,8 +8,10 @@
 from __future__ import annotations
 
 import csv
+import datetime
 import json
 import sys
+import zipfile
 from pathlib import Path
 
 from docx import Document
@@ -344,9 +346,34 @@ def write_docx(o: dict) -> Path:
         for i, v in enumerate([m["id"], m["name"], m["sample"], m["how"], m["mask"]]):
             cells[i].text = v
 
+    # 固定文档元数据，使重复生成的 docx 字节一致（否则每次构建都会带新的时间戳）
+    cp = doc.core_properties
+    fixed = datetime.datetime(2026, 1, 15, 9, 0, 0)
+    cp.created = fixed
+    cp.modified = fixed
+    cp.last_modified_by = "build.py"
+    cp.revision = 1
+    cp.title = o["meta"]["title"]
+    cp.comments = "由 tools/build.py 依据 data/outline.json 生成"
+
     path = RESEARCH / "frontdesk-interview.docx"
     doc.save(path)
+    _normalize_zip(path)
     return path
+
+
+def _normalize_zip(path: Path) -> None:
+    """把 docx 内部各 zip 条目的时间戳固定下来，使同一份数据重复构建得到相同字节。"""
+    with zipfile.ZipFile(path) as src:
+        entries = [(i, src.read(i.filename)) for i in src.infolist()]
+    tmp = path.with_suffix(".docx.tmp")
+    with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as dst:
+        for info, data in entries:
+            fresh = zipfile.ZipInfo(info.filename, date_time=(2026, 1, 15, 9, 0, 0))
+            fresh.compress_type = zipfile.ZIP_DEFLATED
+            fresh.external_attr = info.external_attr
+            dst.writestr(fresh, data)
+    tmp.replace(path)
 
 
 def main(argv: list[str]) -> int:

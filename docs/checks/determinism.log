@@ -1,0 +1,8 @@
+# 重建一致性日志
+# 字段：AC编号｜状态项｜期望值｜实测值｜证据文件
+AC1｜重建后字节一致｜frontdesk-interview.docx 不变｜一致｜docs/checks/determinism.log
+AC1｜重建后字节一致｜frontdesk-interview.md 不变｜一致｜docs/checks/determinism.log
+AC1｜重建后字节一致｜frontdesk-mapping.csv 不变｜一致｜docs/checks/determinism.log
+AC1｜重建后字节一致｜frontdesk-materials.md 不变｜一致｜docs/checks/determinism.log
+AC1｜重建后字节一致｜frontdesk-record-sheet.md 不变｜一致｜docs/checks/determinism.log
+# RESULT DETERMINISM = PASS

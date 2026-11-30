@@ -25,6 +25,6 @@ test_unit_stripped (test_check_interview.TestParseRange.test_unit_stripped) ... 
 test_every_reverse_case_turns_red (test_check_interview.TestReverseCases.test_every_reverse_case_turns_red) ... ok
 
 ----------------------------------------------------------------------
-Ran 22 tests in 0.020s
+Ran 22 tests in 0.015s
 
 OK
