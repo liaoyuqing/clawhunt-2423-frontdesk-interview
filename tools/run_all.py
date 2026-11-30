@@ -11,6 +11,7 @@
 from __future__ import annotations
 
 import hashlib
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -41,15 +42,23 @@ def main() -> int:
     summary: list[str] = ["# AC 状态汇总",
                           "# 字段：AC编号｜状态项｜期望值｜实测值｜证据文件"]
     rc = 0
+    elapsed_note = ""
     for log_name, cmd, title in STEPS:
         proc = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True,
                               encoding="utf-8", errors="replace")
         body = (proc.stdout or "") + (("\n[stderr]\n" + proc.stderr) if proc.stderr else "")
         head = f"# {title}｜命令：{' '.join(cmd[1:])}｜EXIT={proc.returncode}"
+        if log_name == "tests.log":
+            # 用例执行耗时会随机器波动；真实耗时打印到控制台，日志正文归一化，保证日志逐字节可重放
+            m = re.search(r"Ran (\d+) tests in ([0-9.]+)s", body)
+            if m:
+                elapsed_note = f"（实测耗时 {m.group(2)}s）"
+                body = body.replace(m.group(0), f"Ran {m.group(1)} tests in <elapsed>s")
         (CHECKS / log_name).write_text(head + "\n" + body, encoding="utf-8")
         if proc.returncode != 0:
             rc = 1
-        print(f"{log_name:20s} EXIT={proc.returncode}  {title}")
+        print(f"{log_name:20s} EXIT={proc.returncode}  {title}"
+              + (elapsed_note if log_name == "tests.log" else ""))
     _ = env_note
 
     def read(name: str) -> str:

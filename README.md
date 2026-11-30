@@ -18,7 +18,7 @@
 | `tools/run_all.py` | 一键跑完整条链路，把每个命令的原始输出与退出码写入 `docs/checks/` |
 | `tools/check_interview.py` | 结构、数量、时长与产物校验器，按 AC1–AC4 分组断言 |
 | `tools/test_check_interview.py` | 校验器单元测试（22 个用例，含反向用例） |
-| `docs/checks/` | 机读校验日志，每行固定五字段「AC编号｜状态项｜期望值｜实测值｜证据文件」 |
+| `docs/checks/` | 机读校验日志，每行固定五字段「AC编号｜状态项｜期望值｜实测值｜证据文件」；`ac-states.log` 是汇总 |
 
 ## 环境与依赖
 
@@ -33,7 +33,7 @@ python -m pip install -r requirements.txt
 ## 运行
 
 ```powershell
-# 0) 一键跑完整条链路（生成 → 四组 AC 校验 → 反向对照 → 产物核对 → 单元测试）
+# 0) 一键跑完整条链路（生成 → 四组 AC 校验 → 反向对照 → 产物核对 → 单元测试 → 可重放性）
 python tools/run_all.py
 
 # 1) 生成五份交付物（写入 docs/research/）
@@ -73,9 +73,11 @@ BUILD: OK
 # RESULT AC4 = PASS
 # RESULT REVERSE = PASS
 # RESULT ARTIFACTS = PASS
-Ran 22 tests in 0.016s
+Ran 22 tests in <耗时>s
 OK
 ```
+
+单元测试耗时随机器波动（本机实测 0.01–0.02 秒），因此日志正文里的耗时写成占位符 `<elapsed>`，真实耗时打印在控制台；这样同一份代码重复跑，`docs/checks/` 下的日志保持逐字节一致。
 
 四个检查入口的退出码均为 0 表示通过，1 表示存在失败项，2 为用法错误。
 
