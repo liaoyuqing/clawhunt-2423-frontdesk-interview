@@ -1,0 +1,11 @@
+# 反向对照｜命令：tools/check_interview.py --reverse｜EXIT=0
+# 反向对照日志
+# 字段：AC编号｜状态项｜期望值｜实测值｜证据文件
+REV｜A1 删除某题追问提示｜期望 AC1 至少 1 项 FAIL｜实际 FAIL 1 项（首个：标注·追问提示｜期望 31/31 非空｜实测 缺 1 处）｜docs/checks/reverse.log
+REV｜A2 追加第 8 个空部分｜期望 AC1 至少 1 项 FAIL｜实际 FAIL 3 项（首个：部分数量｜期望 7｜实测 8）｜docs/checks/reverse.log
+REV｜A3 某部分只剩 2 题｜期望 AC1 至少 1 项 FAIL｜实际 FAIL 2 项（首个：每部分题目数下限｜期望 每部分≥3｜实测 最少=2；不足：P2=2）｜docs/checks/reverse.log
+REV｜A4 把 Q1-2 的区间改成单值｜期望 AC2 至少 1 项 FAIL｜实际 FAIL 1 项（首个：区间可解析｜期望 全部解析为闭区间｜实测 不可解析 3 个）｜docs/checks/reverse.log
+REV｜A5 关键事件题去掉「最近一次」｜期望 AC3 至少 1 项 FAIL｜实际 FAIL 1 项（首个：题干含「最近一次」逐字｜期望 4/4｜实测 缺 4 处）｜docs/checks/reverse.log
+REV｜A6 清单首项删掉脱敏要求｜期望 AC4 至少 1 项 FAIL｜实际 FAIL 1 项（首个：每项注明脱敏要求｜期望 7/7 含「脱敏」｜实测 缺 1 处）｜docs/checks/reverse.log
+REV｜A7 清单删到只剩 4 项｜期望 AC4 至少 1 项 FAIL｜实际 FAIL 1 项（首个：清单项数｜期望 ≥5｜实测 4）｜docs/checks/reverse.log
+# RESULT REVERSE = PASS

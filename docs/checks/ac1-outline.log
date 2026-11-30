@@ -1,0 +1,19 @@
+# AC1 结构与时长｜命令：tools/check_interview.py --outline｜EXIT=0
+# AC1 校验日志
+# 字段：AC编号｜状态项｜期望值｜实测值｜证据文件
+AC1｜题目总数｜25–35｜31｜docs/checks/ac1-outline.log
+AC1｜部分数量｜7｜7｜data/outline.json
+AC1｜部分名称逐字（顺序一致）｜岗位概况｜访客接待与登记｜会员进出与门禁｜会议室与公共区域｜报修与咨询｜快递与物品｜工具与协作｜7/7 逐字匹配｜data/outline.json
+AC1｜每部分题目数下限｜每部分≥3｜最少=3｜data/outline.json
+AC1｜标注·提问目的｜31/31 非空｜缺 0 处｜data/outline.json
+AC1｜标注·对应业务流程在白名单内｜31/31 命中 22 个流程编码｜越界 0 处｜data/outline.json
+AC1｜标注·追问提示｜31/31 非空｜缺 0 处｜data/outline.json
+AC1｜题号前缀与部分序号一致｜Q{部分号}-{序号}｜不一致 0 处｜data/outline.json
+AC1｜题号唯一｜无重复｜重复 0 个｜data/outline.json
+AC1｜各题时长之和等于各部分时长之和｜40 分钟｜40 分钟｜data/outline.json
+AC1｜部分时长合计｜=45−开场−收尾=40｜40｜data/outline.json
+AC1｜总时长｜45｜45｜data/outline.json
+AC1｜题干文本非空｜31/31｜缺 0 处｜data/outline.json
+# SUMMARY AC1 ｜总检查项｜13｜PASS 13 / FAIL 0｜ac1-outline.log
+# RESULT AC1 = PASS
+

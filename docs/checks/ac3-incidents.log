@@ -1,0 +1,13 @@
+# AC3 关键事件题｜命令：tools/check_interview.py --incidents｜EXIT=0
+# AC3 校验日志
+# 字段：AC编号｜状态项｜期望值｜实测值｜证据文件
+AC3｜关键事件题数量｜≥3｜4｜data/outline.json
+AC3｜题干含「最近一次」逐字｜4/4｜缺 0 处｜data/outline.json
+AC3｜追问方向·当时怎么处理｜4/4｜缺 0 处｜data/outline.json
+AC3｜追问方向·最后结果如何｜4/4｜缺 0 处｜data/outline.json
+AC3｜分属部分数｜≥3 个不同部分｜4（1,2,3,5）｜data/outline.json
+AC3｜题型标注「关键事件」｜4/4｜缺 0 处｜data/outline.json
+AC3｜覆盖场景类别｜访客/门禁/报修中≥2 类｜覆盖=报修、访客、门禁（3 类）｜data/outline.json
+# SUMMARY AC3 ｜总检查项｜7｜PASS 7 / FAIL 0｜ac3-incidents.log
+# RESULT AC3 = PASS
+

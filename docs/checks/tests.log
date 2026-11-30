@@ -1,0 +1,30 @@
+# 单元测试｜命令：-m unittest discover -s tools -p test_*.py -v｜EXIT=0
+
+[stderr]
+test_baseline_passes (test_check_interview.TestAc1.test_baseline_passes) ... ok
+test_minutes_must_sum (test_check_interview.TestAc1.test_minutes_must_sum) ... ok
+test_missing_probe_fails (test_check_interview.TestAc1.test_missing_probe_fails) ... ok
+test_part_names_must_match (test_check_interview.TestAc1.test_part_names_must_match) ... ok
+test_question_count_bounds (test_check_interview.TestAc1.test_question_count_bounds) ... ok
+test_baseline_passes (test_check_interview.TestAc2.test_baseline_passes) ... ok
+test_missing_named_question_fails (test_check_interview.TestAc2.test_missing_named_question_fails) ... ok
+test_overlapping_options_fail (test_check_interview.TestAc2.test_overlapping_options_fail) ... ok
+test_single_value_option_fails (test_check_interview.TestAc2.test_single_value_option_fails) ... ok
+test_baseline_passes (test_check_interview.TestAc3.test_baseline_passes) ... ok
+test_drop_followup_fails (test_check_interview.TestAc3.test_drop_followup_fails) ... ok
+test_drop_recent_words_fails (test_check_interview.TestAc3.test_drop_recent_words_fails) ... ok
+test_too_few_fails (test_check_interview.TestAc3.test_too_few_fails) ... ok
+test_baseline_passes (test_check_interview.TestAc4.test_baseline_passes) ... ok
+test_missing_mask_fails (test_check_interview.TestAc4.test_missing_mask_fails) ... ok
+test_missing_named_sheet_fails (test_check_interview.TestAc4.test_missing_named_sheet_fails) ... ok
+test_too_few_items_fails (test_check_interview.TestAc4.test_too_few_items_fails) ... ok
+test_closed_range (test_check_interview.TestParseRange.test_closed_range) ... ok
+test_open_ended (test_check_interview.TestParseRange.test_open_ended) ... ok
+test_single_value_is_not_range (test_check_interview.TestParseRange.test_single_value_is_not_range) ... ok
+test_unit_stripped (test_check_interview.TestParseRange.test_unit_stripped) ... ok
+test_every_reverse_case_turns_red (test_check_interview.TestReverseCases.test_every_reverse_case_turns_red) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.020s
+
+OK

@@ -1,0 +1,13 @@
+# AC4 材料清单｜命令：tools/check_interview.py --materials｜EXIT=0
+# AC4 校验日志
+# 字段：AC编号｜状态项｜期望值｜实测值｜证据文件
+AC4｜清单项数｜≥5｜7｜docs/research/frontdesk-materials.md
+AC4｜每项注明脱敏要求｜7/7 含「脱敏」｜缺 0 处｜docs/research/frontdesk-materials.md
+AC4｜必含三张样表｜访客登记表｜交接班记录｜报修登记表｜缺：无｜docs/research/frontdesk-materials.md
+AC4｜每项写用途｜7/7｜缺 0 处｜docs/research/frontdesk-materials.md
+AC4｜每项标获取方式｜7/7 ∈ {现场, 会后邮件}｜缺 0 处｜docs/research/frontdesk-materials.md
+AC4｜清单声明｜含「提供前须去除姓名与电话」｜是｜docs/research/frontdesk-materials.md
+AC4｜清单文件条目数｜≥7 个条目标题｜7｜docs/research/frontdesk-materials.md
+# SUMMARY AC4 ｜总检查项｜7｜PASS 7 / FAIL 0｜ac4-materials.log
+# RESULT AC4 = PASS
+

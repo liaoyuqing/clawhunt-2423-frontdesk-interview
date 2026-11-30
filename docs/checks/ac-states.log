@@ -1,0 +1,21 @@
+# AC 状态汇总
+# 字段：AC编号｜状态项｜期望值｜实测值｜证据文件
+AC1｜检查项数量｜≥1｜13 项（FAIL 0）｜docs/checks/ac1-outline.log
+AC1｜校验结论｜PASS｜PASS｜docs/checks/ac1-outline.log
+AC2｜检查项数量｜≥1｜9 项（FAIL 0）｜docs/checks/ac2-quant.log
+AC2｜校验结论｜PASS｜PASS｜docs/checks/ac2-quant.log
+AC3｜检查项数量｜≥1｜7 项（FAIL 0）｜docs/checks/ac3-incidents.log
+AC3｜校验结论｜PASS｜PASS｜docs/checks/ac3-incidents.log
+AC4｜检查项数量｜≥1｜7 项（FAIL 0）｜docs/checks/ac4-materials.log
+AC4｜校验结论｜PASS｜PASS｜docs/checks/ac4-materials.log
+AC1-AC4｜反向对照｜7 个用例全部变红｜PASS｜docs/checks/reverse.log
+AC1-AC4｜产物核对｜文件名/条目数与数据一致｜PASS｜docs/checks/artifacts.log
+AC1-AC4｜单元测试｜全部通过｜22 个用例 OK｜docs/checks/tests.log
+DELIVERABLES｜交付物文件数｜≥5｜5｜docs/research/
+DELIVERABLES｜frontdesk-interview.docx｜非空｜46138 字节｜docs/research/frontdesk-interview.docx
+DELIVERABLES｜frontdesk-interview.md｜非空｜31700 字节｜docs/research/frontdesk-interview.md
+DELIVERABLES｜frontdesk-mapping.csv｜非空｜8155 字节｜docs/research/frontdesk-mapping.csv
+DELIVERABLES｜frontdesk-materials.md｜非空｜5376 字节｜docs/research/frontdesk-materials.md
+DELIVERABLES｜frontdesk-record-sheet.md｜非空｜3480 字节｜docs/research/frontdesk-record-sheet.md
+BUILD｜生成管线退出码｜0｜0｜docs/checks/build.log
+# RESULT RUN_ALL = PASS

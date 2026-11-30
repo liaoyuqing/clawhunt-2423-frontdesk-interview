@@ -1,0 +1,15 @@
+# AC2 量化题｜命令：tools/check_interview.py --quant｜EXIT=0
+# AC2 校验日志
+# 字段：AC编号｜状态项｜期望值｜实测值｜证据文件
+AC2｜量化题数量｜≥5｜9｜data/outline.json
+AC2｜每题区间选项数量｜每题≥3 个区间｜最少=4｜data/outline.json
+AC2｜每题标注单位｜9/9 标注单位｜缺 0 处｜data/outline.json
+AC2｜区间可解析｜全部解析为闭区间｜不可解析 0 个｜data/outline.json
+AC2｜区间不重叠｜下一档下界≥上一档上界｜重叠 0 处｜data/outline.json
+AC2｜区间连续无跳档｜下一档下界−上一档上界∈{0,1}｜跳档 0 处｜data/outline.json
+AC2｜点名题·每日访客数｜含「访客数」量化题｜是｜data/outline.json
+AC2｜点名题·交接班耗时｜含「交接班耗时」量化题｜是｜data/outline.json
+AC2｜量化题散布部分数｜≥3｜7（1,2,3,4,5,6,7）｜data/outline.json
+# SUMMARY AC2 ｜总检查项｜9｜PASS 9 / FAIL 0｜ac2-quant.log
+# RESULT AC2 = PASS
+

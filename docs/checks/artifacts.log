@@ -1,0 +1,28 @@
+# 产物核对｜命令：tools/check_interview.py --artifacts｜EXIT=0
+# 产物核对日志
+# 字段：AC编号｜状态项｜期望值｜实测值｜证据文件
+AC1｜产物存在且非空｜docs/research/frontdesk-interview.md｜存在 31700 字节｜docs/research/frontdesk-interview.md
+AC1｜产物存在且非空｜docs/research/frontdesk-interview.docx｜存在 46138 字节｜docs/research/frontdesk-interview.docx
+AC4｜产物存在且非空｜docs/research/frontdesk-materials.md｜存在 5376 字节｜docs/research/frontdesk-materials.md
+AC1｜产物存在且非空｜docs/research/frontdesk-mapping.csv｜存在 8155 字节｜docs/research/frontdesk-mapping.csv
+AC1｜产物存在且非空｜docs/research/frontdesk-record-sheet.md｜存在 3480 字节｜docs/research/frontdesk-record-sheet.md
+AC1｜Markdown 含部分标题｜## 1 岗位概况｜是｜docs/research/frontdesk-interview.md
+AC1｜Markdown 含部分标题｜## 2 访客接待与登记｜是｜docs/research/frontdesk-interview.md
+AC1｜Markdown 含部分标题｜## 3 会员进出与门禁｜是｜docs/research/frontdesk-interview.md
+AC1｜Markdown 含部分标题｜## 4 会议室与公共区域｜是｜docs/research/frontdesk-interview.md
+AC1｜Markdown 含部分标题｜## 5 报修与咨询｜是｜docs/research/frontdesk-interview.md
+AC1｜Markdown 含部分标题｜## 6 快递与物品｜是｜docs/research/frontdesk-interview.md
+AC1｜Markdown 含部分标题｜## 7 工具与协作｜是｜docs/research/frontdesk-interview.md
+AC1｜Markdown 题目块数｜31｜31｜docs/research/frontdesk-interview.md
+AC1｜Markdown 提问文本行数｜31｜31｜docs/research/frontdesk-interview.md
+AC1｜Markdown 提问目的行数｜31｜31｜docs/research/frontdesk-interview.md
+AC1｜Markdown 对应业务流程行数｜31｜31｜docs/research/frontdesk-interview.md
+AC1｜Markdown 追问提示行数｜31｜31｜docs/research/frontdesk-interview.md
+AC1｜映射表数据行数｜31｜31｜docs/research/frontdesk-mapping.csv
+AC1｜映射表流程编码全部命中｜0 个越界｜0 个越界｜docs/research/frontdesk-mapping.csv
+AC1｜Word 含 7 个部分标题｜7｜7｜docs/research/frontdesk-interview.docx
+AC1｜Word 题目标题数｜31｜31｜docs/research/frontdesk-interview.docx
+AC1｜记录表题号行数（逐题+量化+关键事件）｜44｜44｜docs/research/frontdesk-record-sheet.md
+AC4｜清单表格行数｜≥7｜7｜docs/research/frontdesk-materials.md
+AC1｜Word 表格数量｜≥3（时间分配/映射/材料）｜3｜docs/research/frontdesk-interview.docx
+# RESULT ARTIFACTS = PASS
